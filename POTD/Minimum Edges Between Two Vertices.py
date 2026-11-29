@@ -16,8 +16,6 @@ def minEdges(adj: list[list[int]], u: int, v: int) -> int:
     
     while q:
         curr, res = q.popleft()
-        print(curr, res)
-        
         if curr == v:
             return res
         
