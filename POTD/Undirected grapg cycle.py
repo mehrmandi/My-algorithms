@@ -1,3 +1,13 @@
+# Given an undirected graph with V vertices numbered from 0 to V - 1, represented by an adjacency list adj[][], where adj[u] contains all vertices adjacent to vertex u, find if the graph contains a cycle.
+
+# Return true if the graph contains a cycle
+# otherwise, return false.
+
+# Note: The graph may consist of multiple connected components.
+
+
+# Depth First Search - O(V+E) Time and O(V) Space
+
 def dfs(v, visited, parent, graph):
     visited[v] = True
 
