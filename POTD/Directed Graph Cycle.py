@@ -1,3 +1,12 @@
+# Given a directed graph with V vertices, numbered from 0 to V - 1, represented by an adjacency list adj[][], where adj[u] contains all vertices reachable from vertex u through a directed edge, check whether the graph contains a cycle.
+
+# Return true if cycle exists, otherwise
+# return false.
+
+# Note: The graph may have multiple connected components. Self-loops are allowed, but repeated edges are not allowed.
+
+# DFS - O(V + E) Time and O(V) Space
+
 def makeAdj(edges, V):
     adj = [[] for _ in range(V)]
 
@@ -28,9 +37,9 @@ def isCycle(edges, V):
     for i in range(V):
         if visited[i] == "W":
             if dfs_rec(visited, adj, i):
-                print(visited)
                 return True
-    print(visited)
+
+
     return False
 
 V = 6
