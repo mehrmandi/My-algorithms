@@ -81,3 +81,59 @@ if __name__ == "__main__":
 
     res = diameter(adj)
     print(res)
+
+
+# -----------------------------------------------------------------------------------------------------------------------
+# End of Diameter - O(V + E) Time and O(V) Space
+def farthestNode(curr, adj, currentDist, dist, visited):
+    if visited[curr]:
+        return
+    if dist[0] < currentDist:
+
+        # contains an array with index 0
+        # having max dist and index 1 having
+        # node at that distance from src
+        dist[0] = currentDist
+        dist[1] = curr
+    visited[curr] = True
+    for next_node in adj[curr]:
+        if not visited[next_node]:
+            farthestNode(next_node, adj, currentDist + 1, dist, visited)
+
+
+def diameter(adj):
+    n = len(adj) + 1
+    dist = [0, 0]
+
+    # finding node at max distance from 0th node
+    farthestNode(0, adj, 0, dist, [False] * n)
+    end1 = dist[1]
+
+    dist = [0, 0]
+    # finding node at max distance
+    # from end1 of diameter
+    farthestNode(end1, adj, 0, dist, [False] * n)
+    return dist[0]
+
+
+def addEdge(adj, u, v):
+    adj[u].append(v)
+    adj[v].append(u)
+
+
+# Driver Code
+if __name__ == "__main__":
+    V = 5
+    adj = []
+
+    # creating adjacency list
+    for i in range(V):
+        adj.append([])
+
+    addEdge(adj, 0, 1)
+    addEdge(adj, 1, 2)
+    addEdge(adj, 2, 3)
+    addEdge(adj, 3, 4)
+
+    res = diameter(adj)
+    print(res)
