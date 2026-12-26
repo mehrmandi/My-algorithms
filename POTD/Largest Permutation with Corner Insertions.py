@@ -4,8 +4,6 @@
 # Process the elements of arr[] from left to right.
 # For each processed element of arr[], insert it either at the beginning or at the end of the result array.
 
-# Greedy Front–Back Insertion Strategy – O(n) Time and O(n) Space
-
 from collections import deque
 
 def largestPermutation(arr: list[int]) -> list[int]:
