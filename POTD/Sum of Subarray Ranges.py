@@ -16,11 +16,9 @@ def subarrayRanges(arr: list[int]) -> int:
 
     # previous Smaller Element (leftMin)
     for i in range(n):
-        print(i, st)
         while st and arr[st[-1]] > arr[i]:
             st.pop()
         leftMin[i] = i + 1 if not st else i - st[-1]
-        print(st, leftMin)
         st.append(i)
         
 
